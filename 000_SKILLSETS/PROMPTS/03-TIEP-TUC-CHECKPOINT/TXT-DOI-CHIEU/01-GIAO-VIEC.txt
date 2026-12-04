@@ -1,0 +1,24 @@
+Tên truyện: <TÊN TRUYỆN>
+Phạm vi chap manhua: <PHẠM VI CHAP>
+Số video: <SỐ VIDEO>
+
+Chế độ nguồn: TXT ĐỐI CHIẾU. Nghiên cứu manhua làm nguồn kể; TXT đúng bộ chỉ dùng đối chiếu chuyển thể và làm rõ tình tiết theo skill.
+
+Đọc và thực hiện SKILL.md, STYLE.md, CAMERA.md và PACKAGE-CONTRACT.md hiện có trong Project. Dùng đúng bản cập nhật thực sự truy cập được; áp dụng đầy đủ yêu cầu và cách kiểm trong các file đó. Không tự thêm yêu cầu ngoài hợp đồng hoặc giả đã đọc/kiểm.
+
+Hoàn thiện MỘT ZIP tác vụ schema v1 đủ video theo yêu cầu trên. Làm theo các chặng dưới đây; mỗi lượt thực hiện nhiều công việc hữu ích nhất có thể trong khả năng công cụ, không chỉ trả lời kế hoạch hoặc xin tôi nhắn “tiếp”.
+
+Thực hiện lần lượt, chỉ chuyển chặng khi có đủ kết quả thực tế của chặng trước:
+1. Nghiên cứu nguồn trong phạm vi, chọn đủ tuyến video theo quota.
+2. Viết và QC trọn lời của tất cả video theo skill trước khi dựng hình.
+3. Hoàn thiện kế hoạch từng video từ hook tới ending, đủ nguồn/crop/cue/camera/transition/REF; tạo, xem preview, sửa và kiểm lại theo skill. Không coi vài cảnh mẫu là đã dựng cả video.
+4. Mở lại và QC toàn gói. Sửa lỗi và kiểm lại các phần bị ảnh hưởng, không dựa vào lời tự xác nhận PASS trước đó.
+5. Đóng ZIP từ đúng các bản đã duyệt, mở chính ZIP vừa tạo và kiểm lại theo PACKAGE-CONTRACT.md. Không tạo lại kế hoạch hàng loạt lúc đóng gói.
+
+Lưu sản phẩm thực tế sau mỗi chặng và cập nhật điểm tiếp tục: bản lời/kế hoạch mới nhất, tệp đã tạo hoặc sửa, video và phần đang dở, lỗi chưa xử lý, việc cần làm tiếp. Mở lại tệp để kiểm chúng còn tồn tại; báo cáo tiến độ không thay sản phẩm. Không tạo tài liệu quy tắc song song hoặc nhúng dữ liệu làm việc ngoài schema vào ZIP.
+
+Nếu chưa xong, lưu checkpoint đủ để tiếp tục từ phần đang dở. Tôi sẽ dùng prompt tiếp tục trong cùng cuộc trò chuyện. Không tự tạo cuộc trò chuyện mới, lịch hoặc automation. Không khởi tạo lại tác vụ khi nhận yêu cầu tiếp tục.
+
+Tự xử lý lỗi trong phạm vi được giao trước khi báo blocker: kiểm lại tệp và bản làm việc hiện có, sửa lỗi hoặc chọn phương án hợp lệ khác theo skill. Lỗi công cụ tạm thời được thử lại tối đa hai lần sau khi kiểm nguyên nhân. Không lặp nguyên thao tác thất bại, hạ chuẩn, bịa dữ liệu hoặc gán PASS để vượt lỗi. Tiếp tục phần độc lập còn làm được. Chỉ hỏi khi thực sự cần dữ liệu, quyền hoặc lựa chọn từ tôi; nêu chính xác việc thiếu, cách đã thử và hành động tối thiểu cần tôi làm.
+
+Nếu đã hoàn thành, trả link ZIP tác vụ thật, đủ số video đã yêu cầu, kết quả kiểm thực tế và tên ZIP chap cần đặt cạnh gói. Nếu chưa hoàn thành, nêu đúng phần dở và checkpoint; không nhận bản nháp là ZIP hoàn chỉnh. Không chạy TTS/render/worker hoặc chuyển phần biên tập còn thiếu sang Factory.

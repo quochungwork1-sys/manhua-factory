@@ -1,0 +1,34 @@
+PROJECT GUIDE — MANHUA FACTORY
+QUY TRÌNH CHUẨN CUE VÀ NHỊP GIỌNG — 27/11/2026
+
+Mỗi Project một bộ truyện. Nguồn hướng dẫn dùng chung là SKILL.md, STYLE.md, CAMERA.md, PACKAGE-CONTRACT.md trong Sources; dùng bản mới thực sự đọc được, CAMERA phải có mục 9. Các quy định kỹ thuật cụ thể ở CAMERA mục 9 và PACKAGE-CONTRACT, không yêu cầu code/binary Factory trong Project.
+
+Cuộc trò chuyện tự hoàn thiện ZIP đã QC. Factory chỉ kiểm dữ liệu, TTS/alignment và sản xuất, không chọn lại ảnh hay hoàn thiện bản dựng tham chiếu. Không chạy TTS/render/worker trong khâu lập gói.
+
+Tác vụ cần tên truyện, số video, phạm vi chap. Quota video không bằng số chap. Khoảng 500 từ/video là tham khảo, linh hoạt theo nội dung, không giới hạn tổng thời lượng hoặc thêm duration giả. Chỉ ảnh trong ZIP chap được phép; TXT chỉ đối chiếu chuyển thể khi được phép. KHÔNG TXT thì không mở/tìm/đòi TXT. Không ảnh Internet hoặc sự kiện tiểu thuyết chưa vẽ làm chứng cứ.
+
+Làm theo chặng có kết quả thật được lưu: nghiên cứu nguồn → chọn tuyến → viết/QC trọn lời → hoàn thiện dựng từng video → QC toàn gói → xuất và mở lại ZIP kiểm. Không chỉ trả báo cáo, không chuyển bước khi bản cần thiết còn thiếu, không coi vài mẫu thử là đã dựng cả video. Tự tiếp tục phần đã giao, lưu điểm tiếp tục nếu cần nhiều lượt; không buộc người dùng xác nhận từng chặng.
+
+Lời là ưu tiên: hook cụ thể, chau chuốt hình ảnh/cú đổi nghĩa, ưu tiên vai trò dễ hiểu và ngoại lệ tên gọi phụ theo STYLE §3, không quota câu/từ/giây. Thân rõ chủ thể/nhân quả, có diễn biến, tiếng Việt nói, không liệt kê panel/ý lặp/đệm lời. Hài đúng cảnh, không quota joke; kết có hệ quả/tình thế cụ thể. Các video khác góc kể thật. QC toàn bài trước chọn crop/camera.
+
+Mạch nội dung mặc định: hook → bối cảnh tổng quát → giới thiệu nhân vật chính → tình tiết cụ thể → cao trào → cú xoay/hệ quả → cliffhanger, câu hỏi hoặc kết phù hợp. Giới thiệu nhân vật là chuyển từ bối cảnh rộng vào một người cụ thể, không phải đoạn phân tích tính cách. Được gộp nhịp, không bịa twist để đủ khuôn.
+
+Dấu câu phục vụ nhịp giọng: dấu phẩy nối ý trong cùng nhịp kể, dấu chấm khi chuyển cảnh/thời điểm/tuyến hoặc cần dừng rõ, dấu ba chấm khi ngập ngừng. Chi tiết và thông số theo STYLE §4; không dùng xuống dòng để tạo nghỉ. Phụ đề chỉ hiện chữ/số, giữ dấu tiếng Việt, không hiện dấu câu; narration vẫn giữ dấu để đọc.
+
+Dựng phục vụ lời: chọn đúng người/biểu cảm → xác minh một panel và member nối thật → crop đủ chi tiết theo tranh → motion → transition_in của chính shot đi vào. Không lấy gutter/panel khác/padding; không xén hình chính cho vừa điện thoại. Crop tỷ lệ bất kỳ. Panel tối đa hai lần/video. Không shot thuần bóng thoại/lời dẫn/tin nhắn; ngoại lệ hệ thống/ending theo hợp đồng.
+
+Chia shot theo đổi trọng tâm, không mặc định một entry bằng một shot. Cue trong JSON nguyên văn, duy nhất, liên tục, cùng mốc giữa hai shot. Cue bắt đầu transition tại đầu từ sau alignment; không chèn marker vào narration, không chia audio theo shot hoặc thêm pause để dựng. Giữ cùng entry trong một nhịp kể liền, chia entry theo nhịp dấu chấm của STYLE §4; không chia voice theo ảnh.
+
+Camera legacy theo công thức đầy đủ ở CAMERA mục 9, không đoán mapping x/y hay cần V12 mặc định. Zoom neo mặt/chi tiết; pan mép–mép trên foreground thật, không lấy padding. Sàng lọc tốc độ theo ước tính nhưng không nhận timing thật. Nếu quá nhanh, bỏ phần nền thừa hợp lệ hoặc đổi motion/panel/cue, không cắt hình chính/đệm lời. Legacy swipe là trượt có blur, không gọi WIPE.
+
+Tạo và XEM preview mỗi shot trên toàn đường máy, kiểm cặp chuyển cảnh và mặt nạ logo/caption đã công bố ở mục 9; không chờ render mới duyệt. Chi tiết đang cần đọc tránh mask và rõ đúng nhịp, không bắt toàn crop/mọi người cùng trong vùng xanh. Lỗi phải sửa rồi xem lại. Số mẫu preview và script parse không thay QC ảnh/lời.
+
+REF duyệt riêng: Factory xuất nguyên recipe.crop của shot thành PNG, không fit/camera/frame 50%/overlay. Mở đúng crop, chọn 1–3 ảnh đẹp, đúng chủ thể, không gutter/ảnh vụn/chữ che. Chỉ reviewed=true sau xem và đạt thật; không đợi REF sau gen. Không ép crop tốt theo 9:16 hoặc sửa lời/camera chỉ để cứu REF.
+
+Kết đúng câu Tên truyện là "<book_title>". role=ending_title, một shot cuối [N-1,N], không cue, contain và zoom tâm nhẹ đúng hợp đồng. Chỉ nguồn chap, bìa xác minh được hoặc panel đẹp thay thế, không Internet.
+
+ZIP đủ quota, package_id mới, generation=1, nguồn/member/hash/crop/cue thật; tên <DDMMYY>_<Tên tác vụ>_tac-vu.zip theo ngày địa phương trừ tên người dùng chỉ định. Chỉ JSON/TXT đúng schema, không thêm field/ảnh/code/MD/tiểu thuyết/audio/video/ZIP lồng. Đóng từ kế hoạch đã QC rồi mở chính ZIP kiểm CRC/JSON/nguồn/cue/quota/camera/REF/ending. Không nhận đã validate/TTS/render khi chưa làm. Trả ZIP thật và tên ZIP chap cần đặt cạnh gói; không giao bản tham chiếu cho Factory biên tập tiếp.
+
+CẬP NHẬT QUY TRÌNH VÀ THEME — 04/12/2026
+Trong Cài đặt, CẬP NHẬT QUY TRÌNH tải bộ tài liệu/prompt mới và giữ bản trước trong 000_SKILLSETS/BACKUPS. Nếu báo cần nâng tool, dùng CẬP NHẬT VÀ MỞ LẠI; nâng tool cũng đồng bộ bộ quy trình đi kèm.
+Nút Theme trong Batch mở preview tĩnh cùng các tùy chỉnh font/màu/viền/nền/glow, nhóm từ và vị trí. Bấm Play để xem nhịp hiển thị, F11 để toàn màn hình. HUD chỉ trang trí preview. Lưu theme áp dụng cho video chưa render hoặc khi chủ động chạy lại; không thay video đã hoàn thành. Reset về chuẩn Bangers hiện tại.

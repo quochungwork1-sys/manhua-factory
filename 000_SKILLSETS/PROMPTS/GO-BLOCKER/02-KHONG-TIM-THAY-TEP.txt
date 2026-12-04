@@ -1,0 +1,4 @@
+Giữ nguyên tên truyện, quota, phạm vi chap và chế độ nguồn đã giao. Nếu là KHÔNG TXT, tiếp tục cấm đọc/tra/suy tiểu thuyết. Thực hiện theo bốn MD trong Project; không tự hạ chuẩn hoặc mở rộng quyền.
+
+Xử lý lỗi không tìm thấy hoặc không đọc được tệp.
+Kiểm lại Sources, file đính kèm, đường dẫn và tệp thực tế trong môi trường làm việc; phân biệt file chưa tải, tên khác, bản cũ, đường dẫn sai và file đã mất. Dùng đúng bytes/file truy cập được, không chỉ dựa tên hoặc báo cáo trước. Tìm lại bản làm việc mới nhất trước khi yêu cầu tải lại. Nếu vẫn thiếu, nêu chính xác tên tệp và phép kiểm bị chặn; chỉ yêu cầu đúng tệp thiếu. Tiếp tục phần không phụ thuộc.

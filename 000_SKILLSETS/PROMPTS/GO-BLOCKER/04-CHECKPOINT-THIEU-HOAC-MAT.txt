@@ -1,0 +1,4 @@
+Giữ nguyên tên truyện, quota, phạm vi chap và chế độ nguồn đã giao. Nếu là KHÔNG TXT, tiếp tục cấm đọc/tra/suy tiểu thuyết. Thực hiện theo bốn MD trong Project; không tự hạ chuẩn hoặc mở rộng quyền.
+
+Khôi phục công việc từ dữ liệu đã có.
+Mở các bản lời, kế hoạch, preview và checkpoint còn truy cập được; xác định bản mới nhất theo nội dung và thay đổi đã ghi, không chọn theo tên đơn thuần. Dựng lại tối thiểu phần liên kết/trạng thái thiếu từ sản phẩm thật còn tồn tại. Không giả file đã mất vẫn có, không làm lại toàn bộ phần còn dùng được. Nếu không thể khôi phục, nêu chính xác tệp/phần cần lấy lại và phần nào đã giữ được. Lưu checkpoint rõ ràng sau khi phục hồi.

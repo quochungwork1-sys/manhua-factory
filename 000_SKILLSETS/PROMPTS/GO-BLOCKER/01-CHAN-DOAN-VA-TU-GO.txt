@@ -1,0 +1,4 @@
+Giữ nguyên tên truyện, quota, phạm vi chap và chế độ nguồn đã giao. Nếu là KHÔNG TXT, tiếp tục cấm đọc/tra/suy tiểu thuyết. Thực hiện theo bốn MD trong Project; không tự hạ chuẩn hoặc mở rộng quyền.
+
+Xử lý blocker vừa báo từ bản làm việc mới nhất.
+Nêu và kiểm bằng chứng của lỗi; mở lại nguồn/hướng dẫn/tệp liên quan, tự thử các phương án hợp lệ còn lại. Không lặp nguyên thao tác thất bại hoặc chỉ trả lại nhãn BLOCKED. Sửa được thì kiểm lại và tiếp tục công việc. Chưa gỡ được thì làm phần độc lập, lưu checkpoint, ghi rõ những cách đã thử và đúng hành động tối thiểu cần tôi thực hiện. Không yêu cầu tôi gửi “tiếp tục” khi trạng thái bên ngoài chưa thay đổi.

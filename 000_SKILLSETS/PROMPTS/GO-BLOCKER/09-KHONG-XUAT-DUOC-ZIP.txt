@@ -1,0 +1,4 @@
+Giữ nguyên tên truyện, quota, phạm vi chap và chế độ nguồn đã giao. Nếu là KHÔNG TXT, tiếp tục cấm đọc/tra/suy tiểu thuyết. Thực hiện theo bốn MD trong Project; không tự hạ chuẩn hoặc mở rộng quyền.
+
+Hoàn tất việc xuất ZIP từ các bản làm việc đã có.
+Kiểm mọi video đã có lời/kế hoạch/preview/REF đạt thật chưa. Thiếu thì hoàn thiện đúng phần thiếu theo skill; đủ thì đóng gói ngay, không dựng lại hàng loạt. Kiểm quyền ghi, đường dẫn đích, tên file và lỗi nén nếu thao tác xuất thất bại. Sau khi tạo, mở chính ZIP kiểm theo PACKAGE-CONTRACT.md rồi trả link file thật. Không nhận đường dẫn dự kiến là file đã tồn tại, không nhúng checkpoint/preview vào ZIP, không tạo gói trùng nếu lần xuất trước đã thành công.

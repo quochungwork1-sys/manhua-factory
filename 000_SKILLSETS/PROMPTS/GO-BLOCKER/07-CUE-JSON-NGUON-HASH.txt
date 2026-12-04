@@ -1,0 +1,4 @@
+Giữ nguyên tên truyện, quota, phạm vi chap và chế độ nguồn đã giao. Nếu là KHÔNG TXT, tiếp tục cấm đọc/tra/suy tiểu thuyết. Thực hiện theo bốn MD trong Project; không tự hạ chuẩn hoặc mở rộng quyền.
+
+Sửa lỗi dữ liệu/cue/nguồn của kế hoạch hoặc ZIP vừa báo.
+Mở chính file có lỗi, đối chiếu skill và bytes nguồn thật. Sửa đúng field/member/hash/crop/cue sai; không sửa giá trị nguồn để che khác biệt hoặc đoán dữ liệu. Giữ lời đọc sạch, cue nguyên văn khớp duy nhất và nối kín các shot theo hợp đồng. Kiểm lại toàn bộ liên kết chịu ảnh hưởng và mở lại file sau sửa. Không đổi lời, quota hay phạm vi chỉ để qua kiểm. Nếu nguồn thật không khớp hoặc mơ hồ, nêu đúng xung đột cần giải quyết.

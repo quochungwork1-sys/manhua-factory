@@ -1,0 +1,14 @@
+Chọn một luồng và một chế độ nguồn; dùng cùng cuộc trò chuyện cho cả tác vụ.
+
+01-MOT-PROMPT: điền tên truyện, phạm vi chap và số video trong 01-GIAO-VIEC.txt, gửi một lần để agent tự thực hiện toàn quy trình theo skill.
+
+02-NAM-BUOC: gửi lần lượt 01 đến 05. Chỉ điền ba thông số ở 01; các bước sau giữ thông số đã giao. Bước 03 yêu cầu dựng lần lượt đủ mọi video. Chỉ chuyển bước khi có sản phẩm thực tế đủ cho bước tiếp theo; bước còn dở thì yêu cầu tiếp chính bước đó.
+
+03-TIEP-TUC-CHECKPOINT: điền ba thông số trong 01-GIAO-VIEC.txt và gửi một lần. Khi còn công việc tự làm được, gửi lại 02-TIEP-TUC.txt để tiếp từ checkpoint; không gửi lại 01 để khởi tạo lại. Dừng khi ZIP đã kiểm đạt hoặc cần giải quyết blocker bên ngoài.
+
+TXT-DOI-CHIEU: TXT chỉ đối chiếu chuyển thể; manhua là nguồn kể.
+KHONG-TXT: không mở/tra/suy tiểu thuyết, kể cả đã có trong Project.
+
+GO-BLOCKER: chọn prompt theo lỗi đang gặp. Khi thiếu dữ liệu/quyền thật, giải quyết yêu cầu cụ thể trước rồi dùng 10-TIEP-SAU-KHI-DA-GO.txt. Không gửi lặp để ép PASS.
+
+Các prompt giao cách làm; bốn MD trong Project quy định chất lượng và hợp đồng ZIP.

@@ -1,0 +1,4 @@
+Giữ nguyên tên truyện, quota, phạm vi chap và chế độ nguồn đã giao. Nếu là KHÔNG TXT, tiếp tục cấm đọc/tra/suy tiểu thuyết. Thực hiện theo bốn MD trong Project; không tự hạ chuẩn hoặc mở rộng quyền.
+
+Xử lý lỗi công cụ tạm thời vừa xảy ra.
+Kiểm thông báo lỗi, đầu vào và trạng thái hiện tại trước khi thử lại. Sửa nguyên nhân rõ ràng; chỉ thử lại tối đa hai lần cho lỗi tạm thời, xác nhận thao tác trước đã thành công hay chưa để tránh tạo/xuất trùng. Có cách khác hợp lệ trong môi trường hiện có thì dùng và kiểm kết quả. Không cài công cụ, dùng mạng/nguồn ngoài hoặc tự cấp quyền nếu chưa được phép. Vẫn lỗi thì lưu traceback/thông báo cần thiết cùng checkpoint, làm phần độc lập và nêu đúng can thiệp tối thiểu cần tôi thực hiện.

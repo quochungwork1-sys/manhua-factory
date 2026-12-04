@@ -1,0 +1,9 @@
+Lượt trước bị timeout khi đang xử lý. Tiếp tục tác vụ trong cuộc trò chuyện này, giữ nguyên tên truyện, phạm vi chap, số video và chế độ TXT đã giao.
+
+Trước khi làm tiếp, kiểm tra thao tác cuối đã hoàn thành hay chưa. Mở checkpoint và các bản làm việc mới nhất còn tồn tại; dùng sản phẩm thực tế để xác định phần đã xong, không chỉ dựa vào báo cáo trước timeout.
+
+Làm tiếp từ phần chưa hoàn thành theo skill trong Project. Không khởi tạo lại tác vụ, làm lại phần đã đạt hoặc lặp thao tác xuất file đã thành công. Nếu chưa có checkpoint, khôi phục trạng thái từ các tệp và lịch sử hiện có; không giả rằng dữ liệu chưa lưu vẫn còn.
+
+Lưu kết quả sau từng phần hoàn chỉnh để hạn chế mất việc nếu lại timeout. Không chỉ trả báo cáo tiến độ khi vẫn còn công việc tự làm được.
+
+Nếu đã có ZIP hoàn chỉnh, mở lại kiểm và trả đúng file đó. Nếu chưa có, tiếp tục hoàn thiện, QC và xuất ZIP theo yêu cầu ban đầu. Nếu có dữ liệu thực sự mất hoặc blocker bên ngoài, nêu chính xác phần thiếu, lưu phần còn dùng được và tiếp tục các việc độc lập; không bịa dữ liệu hoặc đánh dấu PASS để vượt lỗi.

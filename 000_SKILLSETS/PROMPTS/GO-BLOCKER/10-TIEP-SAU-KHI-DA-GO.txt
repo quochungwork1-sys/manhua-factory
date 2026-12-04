@@ -1,0 +1,4 @@
+Giữ nguyên tên truyện, quota, phạm vi chap và chế độ nguồn đã giao. Nếu là KHÔNG TXT, tiếp tục cấm đọc/tra/suy tiểu thuyết. Thực hiện theo bốn MD trong Project; không tự hạ chuẩn hoặc mở rộng quyền.
+
+Tôi đã xử lý hoặc bổ sung phần được yêu cầu ở blocker trước. Kiểm lại dữ liệu/quyền/tệp hoặc trạng thái vừa thay đổi trước khi tiếp tục.
+Nếu đã đủ, tiếp tục từ checkpoint mới nhất và giữ phần đã đạt; không nghiên cứu/viết/dựng lại toàn bộ. Nếu vẫn thiếu, chỉ rõ phần còn thiếu và bằng chứng kiểm mới, không lặp nguyên báo cáo cũ. Khi hoàn thành, QC, xuất và mở lại ZIP theo skill; chỉ trả kết quả đã kiểm thật.

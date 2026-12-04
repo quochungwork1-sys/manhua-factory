@@ -1,0 +1,4 @@
+Giữ nguyên tên truyện, quota, phạm vi chap và chế độ nguồn đã giao. Nếu là KHÔNG TXT, tiếp tục cấm đọc/tra/suy tiểu thuyết. Thực hiện theo bốn MD trong Project; không tự hạ chuẩn hoặc mở rộng quyền.
+
+Xử lý việc đọc nhầm hoặc chưa thấy bản skill cập nhật.
+Mở trực tiếp bốn MD truy cập được trong Project và các file tôi đã đính kèm. Đối chiếu nội dung/dấu phiên bản, đặc biệt phần hợp đồng camera ở CAMERA.md; không nhận đã dùng bản mới chỉ vì cùng tên. Dùng bản mới nhất thực sự đọc được để sửa phần bị ảnh hưởng; không viết lại phần còn đúng. Nếu bản cần thiết chưa có, nêu đúng file/điều khoản thiếu thay vì suy đoán hoặc xin toàn bộ nguồn lại.

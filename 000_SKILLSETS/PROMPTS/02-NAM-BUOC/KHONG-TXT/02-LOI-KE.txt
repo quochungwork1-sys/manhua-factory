@@ -1,0 +1,11 @@
+Chế độ nguồn: KHÔNG TXT. Không mở, đọc, tra, tìm, yêu cầu hoặc suy nội dung từ tiểu thuyết TXT, kể cả khi có sẵn trong Project. Chỉ dùng ảnh và chữ trong ZIP manhua thuộc phạm vi đã giao.
+
+Đọc và thực hiện SKILL.md, STYLE.md, CAMERA.md và PACKAGE-CONTRACT.md hiện có trong Project. Dùng đúng bản cập nhật thực sự truy cập được; áp dụng đầy đủ yêu cầu và cách kiểm trong các file đó. Không tự thêm yêu cầu ngoài hợp đồng hoặc giả đã đọc/kiểm.
+
+Thực hiện BƯỚC 2/5 cho tác vụ và phạm vi đã xác định ở bước 1. Giữ nguyên tên truyện, số video và chế độ nguồn; không yêu cầu nhập lại.
+Mở kết quả nghiên cứu mới nhất. Nếu bước 1 còn thiếu, hoàn thành phần cần thiết trước. Viết và QC trọn lời cho đủ video theo skill; tự sửa cho tới khi lời đạt. Chưa chọn shot/crop/camera hoặc xuất ZIP.
+Trả đầy đủ bản lời sau biên tập, số từ từng video và điểm nội dung còn chưa chắc. Lưu đúng bản cuối làm đầu vào dựng, không chỉ lưu bản tóm tắt hoặc báo cáo PASS.
+
+Lưu sản phẩm thực tế sau mỗi chặng và cập nhật điểm tiếp tục: bản lời/kế hoạch mới nhất, tệp đã tạo hoặc sửa, video và phần đang dở, lỗi chưa xử lý, việc cần làm tiếp. Mở lại tệp để kiểm chúng còn tồn tại; báo cáo tiến độ không thay sản phẩm. Không tạo tài liệu quy tắc song song hoặc nhúng dữ liệu làm việc ngoài schema vào ZIP.
+
+Tự xử lý lỗi trong phạm vi được giao trước khi báo blocker: kiểm lại tệp và bản làm việc hiện có, sửa lỗi hoặc chọn phương án hợp lệ khác theo skill. Lỗi công cụ tạm thời được thử lại tối đa hai lần sau khi kiểm nguyên nhân. Không lặp nguyên thao tác thất bại, hạ chuẩn, bịa dữ liệu hoặc gán PASS để vượt lỗi. Tiếp tục phần độc lập còn làm được. Chỉ hỏi khi thực sự cần dữ liệu, quyền hoặc lựa chọn từ tôi; nêu chính xác việc thiếu, cách đã thử và hành động tối thiểu cần tôi làm.

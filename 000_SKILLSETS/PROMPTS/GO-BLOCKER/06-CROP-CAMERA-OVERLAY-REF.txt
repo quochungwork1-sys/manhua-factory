@@ -1,0 +1,4 @@
+Giữ nguyên tên truyện, quota, phạm vi chap và chế độ nguồn đã giao. Nếu là KHÔNG TXT, tiếp tục cấm đọc/tra/suy tiểu thuyết. Thực hiện theo bốn MD trong Project; không tự hạ chuẩn hoặc mở rộng quyền.
+
+Sửa lỗi hình/camera/overlay/REF vừa phát hiện theo skill.
+Xem lại ảnh thật và member kề, phân biệt sai ranh giới panel với sai bố cục viewport. Giữ hình chính và đúng một panel; tính lại camera bằng hợp đồng hiện có, dùng mặt nạ đã công bố để kiểm khi không có asset thật. Tìm panel/motion/cue hợp lệ khác nếu bố cục không biểu diễn được, không bịa field hoặc bắt Factory biên tập tiếp. QC riêng viewport video và crop REF đúng cơ chế xuất. Sửa rồi mở lại preview liên quan; chỉ duyệt sau khi xem đạt thật. Nếu vẫn bị chặn, chỉ rõ shot, điều khoản và phép tính cụ thể.
