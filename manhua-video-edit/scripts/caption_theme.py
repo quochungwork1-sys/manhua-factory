@@ -103,13 +103,20 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
     bodies=measure_bodies(tuple(' '.join(w['text'] for w in group) for group in groups),header,width,height) if cap['background'] and groups else None
     for group_index,group in enumerate(groups):
         start=group[0]['start'];end=group[-1]['end'];plain=' '.join(w['text'] for w in group)
+        own=group[0].get('cap')  # One phrase placed by hand in the editor.
+        if own:
+            k=own['size']/size;gx=round(width*own['x']);gy=round(height*own['y'])
+            place=f'{{\\an5\\pos({gx},{gy})\\fs{own["size"]}\\bord%s}}'
+            outer_pos=place%round(cap['outer_outline']*k,2);main_pos=place%round(cap['black_outline']*k,2)
+        else:k,gx,gy,outer_pos,main_pos=1,x,y,pos,pos
         if cap['background']:
             # Explicit axes are independent and unrestricted in settings. Only
             # the visible rectangle is drawn, avoiding giant off-canvas rasters.
             body=bodies[group_index]
-            center_x=x+(body[0]+body[2])/2;center_y=y+(body[1]+body[3])/2
-            bw=cap['background_width'] or body[2]-body[0]+size*.3
-            bh=cap['background_height'] or body[3]-body[1]+size*.44
+            if own:body=[v*k for v in body]
+            center_x=gx+(body[0]+body[2])/2;center_y=gy+(body[1]+body[3])/2
+            bw=cap['background_width'] or body[2]-body[0]+size*k*.3
+            bh=cap['background_height'] or body[3]-body[1]+size*k*.44
             left=max(0,center_x-bw/2);right=min(width,center_x+bw/2);top=max(0,center_y-bh/2);bottom=min(height,center_y+bh/2)
             alpha=round(255*(1-cap['background_opacity']))
             drawing=f'{{\\an7\\pos(0,0)\\p1\\bord0\\shad0\\1c{color(cap["background_color"])}\\1a&H{alpha:02X}&}}m {left:.2f} {top:.2f} l {right:.2f} {top:.2f} {right:.2f} {bottom:.2f} {left:.2f} {bottom:.2f}'
@@ -121,7 +128,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
             else:text=plain
             if cap['glow'] and cap['glow_size']>0:
                 glow=f'{{\\1c{color(cap["glow_color"])}\\3c{color(cap["glow_color"])}\\bord{cap["black_outline"]+cap["glow_size"]*.35}\\blur{cap["glow_size"]}\\1a&H60&\\3a&H50&}}'
-                event(-1,a,b,'Main',pos+glow+plain)
-            if cap['outer_outline']>0:event(0,a,b,'Outer',pos+plain)
-            event(1,a,b,'Main',pos+text)
+                event(-1,a,b,'Main',main_pos+glow+plain)
+            if cap['outer_outline']>0:event(0,a,b,'Outer',outer_pos+plain)
+            event(1,a,b,'Main',main_pos+text)
     return header+''.join(events)

@@ -373,6 +373,8 @@ class App:
             control['stop']=False
             write(CACHE/'control.json',control)
             return
+        if self.waiting_video():
+            self.open_editor();return
         if self.scan_in_progress or self.dialog_open or self.scan_decision_pending:return
         if self.task_discovery is None or self.needs_scan_on_play or not self.idle_task_ids or not self.queue.get('jobs'):
             # Play when the idle counter shows 0/0 must also check for new ZIPs.
@@ -591,6 +593,11 @@ class App:
             if worker_active:
                 self.idle_task_ids=None
                 self.idle_rescan_due=None
+            elif self.worker_was_active and self.state.get('status')=='waiting_edit':
+                # Paused for a person, not finished: keep the batch exactly as chosen.
+                self.idle_task_ids=set(self.last_worker_ids or self.state.get('active_task_ids') or ())
+                if self.editor_opened_for!=self.state.get('edit_job') and not (self.editor_process and self.editor_process.poll() is None):
+                    self.editor_opened_for=self.state.get('edit_job');self.open_editor()
             elif self.worker_was_active:
                 # The worker has fully exited. Preserve its result for ONE popup;
                 # scan new INPUT only now, never while rendering.
@@ -619,10 +626,11 @@ class App:
             self.render_stats=render_progress_stats(ROOT,self.state,self.queue)
             self.render_eta=self.render_stats.get('seconds') if self.render_stats else None
         except (OSError,ValueError,KeyError,TypeError):self.render_stats=None;self.render_eta=None
-        signature=repr([(j.get('id'),j.get('preview'),self.state.get('jobs',{}).get(j['id'],{}).get('status')) for j in self.queue.get('jobs',[])])
+        signature=repr([(j.get('id'),j.get('preview'),self.state.get('jobs',{}).get(j['id'],{}).get('status')) for j in self.queue.get('jobs',[])]+[self.waiting_video()])
         if signature!=getattr(self,'queue_signature',None):
             self.queue_signature=signature
             if self.library_open:self.refresh_library()
+        self.refresh_run_row()
         if self.state.get('message'):self.message=self.state['message']
         if self.state.get('status')=='needs_attention' and self.message!=self.error_signature and not self.dialog_open:
             self.error_signature=self.message;self.root.after(20,self.show_task_error)
@@ -791,9 +799,45 @@ class App:
         self.resize_grip.bind('<ButtonRelease-1>',self.batch_resize_release)
         self.delete_button.pack(side='right')
         self.settings_button.pack(side='right',padx=(0,8))
+        self.make_run_row(footer)
         self.theme_button=tk.Button(row,text='Theme',command=self.open_theme,bg='#17243b',fg='#c2eaff',activebackground='#25445d',activeforeground='#ecf9ff',font=('Consolas',9,'bold'),relief='flat',cursor='hand2')
         self.theme_button.pack(side='right',padx=(0,8))
         body.pack(fill='both',expand=True)
+
+    def make_run_row(self,footer):
+        """CHẠY MẺ, the small edit-first box beside it and the editor button."""
+        row=tk.Frame(footer,bg='#0b0f1d');row.pack(fill='x',padx=8,pady=(0,8))
+        self.run_button=tk.Button(row,text='CHẠY MẺ',command=self.run_batch,bg='#17243b',fg='#c2eaff',disabledforeground='#8b9fbc',activebackground='#25445d',activeforeground='#ecf9ff',font=('Consolas',10,'bold'),highlightbackground='#75d7f3',highlightthickness=1,relief='flat')
+        self.run_button.pack(side='left')
+        self.edit_first=tk.BooleanVar(value=bool(read(ROOT/'settings.json',{}).get('edit_before_export',False)))
+        self.edit_check=tk.Checkbutton(row,text='Chỉnh trước khi xuất',variable=self.edit_first,command=self.save_edit_first,bg='#0b0f1d',fg='#c8faff',disabledforeground='#8b9fbc',selectcolor='#17243b',activebackground='#0b0f1d',activeforeground='#ecf9ff',font=('Segoe UI',10),bd=0,highlightthickness=0,cursor='hand2')
+        self.edit_check.pack(side='left',padx=(10,0))
+        self.open_edit_button=tk.Button(row,text='MỞ MÀN CHỈNH',command=self.open_editor,bg='#ffd76a',fg='#0b0f1d',activebackground='#ffe59b',activeforeground='#0b0f1d',font=('Consolas',10,'bold'),relief='flat')
+        self.editor_process=None;self.editor_opened_for=None;self.refresh_run_row()
+
+    def run_batch(self):
+        if not self.alive():self.toggle()
+        self.refresh_run_row()
+
+    def save_edit_first(self):
+        from storage import update
+        update(ROOT/'settings.json',{},lambda settings:settings.update(edit_before_export=bool(self.edit_first.get())))
+
+    def waiting_video(self):
+        state=read(CACHE/'run_state.json',{})
+        return state.get('edit_job') if state.get('status')=='waiting_edit' and not self.alive() else None
+
+    def refresh_run_row(self):
+        active=self.alive();waiting=self.waiting_video()
+        self.run_button.configure(text='CHỜ BẠN CHỈNH' if waiting else 'ĐANG CHẠY' if active else 'CHẠY MẺ',state='disabled' if waiting or active else 'normal')
+        self.edit_check.configure(state='disabled' if waiting or active else 'normal')
+        if waiting and not self.open_edit_button.winfo_manager():self.open_edit_button.pack(side='left',padx=(10,0))
+        elif not waiting and self.open_edit_button.winfo_manager():self.open_edit_button.pack_forget()
+
+    def open_editor(self):
+        if self.editor_process and self.editor_process.poll() is None and not self.waiting_video():return
+        settings=read(ROOT/'settings.json',{})
+        self.editor_process=subprocess.Popen([settings['python'],str(TOOL/'edit_server.py')],env=dict(os.environ,PYTHONUTF8='1'),creationflags=subprocess.CREATE_NO_WINDOW)
 
     def save_auto_clean(self):
         from storage import update
@@ -834,9 +878,12 @@ class App:
     def refresh_library(self):
         data=session_listing(ROOT,self.queue,read(CACHE/'run_state.json',{}));self.library_batch=data['batch_id']
         self.tree.delete(*self.tree.get_children())
-        labels={'completed':'done','done':'done','running':'đang xử lý','prepared':'sẵn sàng','failed':'lỗi'}
+        labels={'waiting_edit':'CHỜ CHỈNH','completed':'done','done':'done','running':'đang xử lý','prepared':'sẵn sàng','failed':'lỗi'}
         names={j['id']:j.get('label') for j in self.queue.get('jobs',[])}
+        waiting=self.waiting_video()
         for book_id,book in data['books'].items():
+            for v in book['videos']:
+                if v['id']==waiting:v['status']='waiting_edit'
             parent=self.tree.insert('','end',iid='book:'+book_id,text=book['title'],open=True)
             for v in book['videos']:
                 self.tree.insert(parent,'end',iid='video:'+v['id'],text=f"{names.get(v['id']) or v['label']} · {labels.get(v['status'],v['status'])}")

@@ -40,6 +40,10 @@ def render_progress_stats(root,state,queue,now=None):
     if row.get('digest')!=job.get('digest') or not positive(start):return None
     now=time.time() if now is None else now;root=Path(root)
     project=inside(root/job['path'],root/'projects').parent;t=read(project/'timeline.json',{});shots=t.get('shots',[])
+    if t.get('edit'):
+        live=read(root/'tool/cache/jobs'/job['id']/'render/edit-progress.json',{})
+        if live.get('luc',0)<start:return {'fraction':0.,'seconds':None,'rates':{}}
+        return {'fraction':min(.995,live['phan']),'seconds':None,'rates':{}}
     if not shots:return None
     fps=t['fps'];cf=t.get('transition_frames',12);counts=[]
     for b in shots[1:]:

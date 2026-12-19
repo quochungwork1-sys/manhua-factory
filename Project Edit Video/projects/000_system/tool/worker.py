@@ -12,6 +12,7 @@ sys.path.insert(0,str(ROOT/'tool/cache/build_lib'))
 import psutil
 
 class Stopped(Exception):pass
+class WaitingEdit(Exception):pass
 
 def tree_stop(process,kill=False):
     try:children=psutil.Process(process.pid).children(recursive=True)
@@ -166,7 +167,9 @@ def make_timeline(path,job,output):
 
 def publish_review(project,output):
     job=read(project/'execute.json',read(project/'job.json',{}))
-    text='\n\n'.join(p['text'] for p in job['narration'])+'\n'
+    lines=[p['text'] for p in job['narration']];timeline=read(project/'timeline.json',{})
+    if timeline.get('edit'):lines=[p['text'] for p in timeline['phrases']]
+    text='\n\n'.join(lines)+'\n'
     target=output.with_suffix('.txt');temp=target.with_name(target.name+'.tmp')
     temp.write_text(text,encoding='utf-8-sig');os.replace(temp,target)
     from thumbnail_package import publish
@@ -207,7 +210,7 @@ def execute(root=None):
     file=cache/'run_state.json';state=read(file,{'version':1,'jobs':{}})
     # The GUI may have created only session/status fields on a fresh install.
     state.setdefault('jobs',{})
-    state.pop('error',None);state.pop('cleanup_warning',None)
+    state.pop('error',None);state.pop('cleanup_warning',None);state.pop('edit_job',None)
     def status(**values):
         before=tuple(state.get(k) for k in ['status','current_job','step','message'])
         state.update(values,worker_pid=os.getpid(),updated_at=stamp());write(file,state)
@@ -311,7 +314,7 @@ def execute(root=None):
             queued=[q for q in queued if q['id'] in task_ids and history.get('books',{}).get(q['book_id'],{}).get('videos',{}).get(q['id'],{}).get('status') not in {'superseded','deleted'}]
             pending=[q for q in queued if q.get('ready') and q['id'] not in failed and not batches.completed(state['jobs'].get(q['id'],{}),q)]
             if not pending:break
-            q=pending[0];step='validate';env={}
+            q=pending[0];step='validate';env={};edited=editing=False
             job_cache=cache/'jobs'/q['id']
             current=state.setdefault('jobs',{}).setdefault(q['id'],{'digest':q.get('digest'),'steps':{}})
             try:
@@ -331,6 +334,13 @@ def execute(root=None):
                     aligned=read(project/'audio/aligned.json',[])
                     if not aligned or any(not row.get('words') or any(w['end']<=w['start'] for w in row['words']) for row in aligned):
                         for checkpoint in ['align','timeline','render','verify']:current['steps'].pop(checkpoint,None)
+                # Off and never edited: none of the editor's code is reached.
+                editing=settings.get('workflow')=='task-v2' and bool(settings.get('edit_before_export'))
+                if editing or (project/'edit').is_dir() or (project/'edit-seed').is_dir():
+                    import edit_project
+                    edit_project.geometry(settings);seed=edit_project.seed(project)
+                    edited=editing or edit_project.load(project) is not None or bool(seed and seed.get('tu_goi'))
+                    if edited and current['steps'] and not (project/'audio/aligned.json').is_file():current['steps']={}
                 from output_layout import resolve as resolve_output
                 output=resolve_output(ROOT,project,job);output.parent.mkdir(parents=True,exist_ok=True)
                 # Refresh only derived steps if the configured logo changed.
@@ -359,16 +369,22 @@ def execute(root=None):
                             original=read(project/'profile.json',{})
                             timing_plan['caption']=original.get('caption',{})
                             write(project/'timeline.json',timing_plan)
+                        if edited:
+                            edit,timing_plan=edit_project.prepare(ROOT,project,job,settings)
+                            if editing and edit['trang_thai']!='duyet':raise WaitingEdit()
                         current['step_units']['render']=max(1,timing_plan['content_frames']*timing_plan['width']*timing_plan['height'])
                     if step=='verify' and output.is_file():current['step_units']['verify']=max(1,output.stat().st_size)
                     if step=='render':validate_timeline(job,read(project/'timeline.json'))
                     running_control(cache);current['status']='running';current['step']=step;current['step_started_epoch']=time.time()
                     status(current_job=q['id'],step=step,message=f'{job["title"]} • {step}',completed=sum(state['jobs'].get(entry['id'],{}).get('status')=='completed' for entry in queued if entry.get('ready')),total=len(queued))
-                    if step=='materialize':materialize(path,job,settings)
+                    if step=='materialize':
+                        materialize(path,job,settings)
+                        if edited:write(project/'narration.json',edit_project.seed_narration(project,[p['text'] for p in job['narration']]))
+                    elif step=='timeline' and edited and edit_project.seed(project):edit_project.base_timeline(ROOT,project,job,output,make_timeline)
                     elif step=='timeline':make_timeline(path,job,output)
                     elif step=='verify':verify(project,output)
                     else:
-                        script={'tts':'tts.py','align':'align.py','render':'edit_render.py'}[step]
+                        script={'tts':'tts.py','align':'align.py','render':'edit_export.py' if edited else 'edit_render.py'}[step]
                         arg=project/'timeline.json' if step=='render' else project
                         if step=='render':
                             from output_versions import keep_previous
@@ -401,6 +417,17 @@ def execute(root=None):
                     # outside this session are still required to seal its ZIP.
                     with locked(cache/'batch.lock'):finish(ROOT,state)
                     log(ROOT,'video_completed',job=q['id'],output=str(output))
+                if editing:
+                    # Edit saved into the ZIP first; only then is this video's work removed.
+                    from edit_zip import complete_video
+                    try:
+                        saved,removed=complete_video(ROOT,q,current,project,job)
+                        current.pop('cache_cleanup_error',None);write(file,state)
+                        log(ROOT,'edit_saved',job=q['id'],path=str(saved),cleaned=removed)
+                    except Exception as exc:
+                        current['cache_cleanup_error']=str(exc);state['edit_warning']='Video đã xuất nhưng chưa ghi được bản chỉnh vào ZIP; giữ file tạm: '+str(exc);write(file,state)
+                        log(ROOT,'edit_save_failed',job=q['id'],error=str(exc),traceback=traceback.format_exc())
+                    continue
                 try:
                     from cache_cleanup import cleanup_completed_job
                     if cleanup_completed_job(ROOT,q,current,job,state=state):
@@ -415,8 +442,21 @@ def execute(root=None):
                     log(ROOT,'job_cache_cleanup_failed',job=q['id'],error=str(exc))
 
             except Stopped:raise
+            except WaitingEdit:
+                current['status']='pending';current.pop('error',None)
+                status(status='waiting_edit',edit_job=q['id'],current_job=None,step=None,message='Chờ bạn chỉnh: '+job['title'])
+                return
             except Exception as exc:
                 message=str(exc)
+                if editing and step in ('render','verify') and edit_project.load(project):
+                    # Keep the edit and let the person fix it; never skip to the next video.
+                    from task_protocol import log
+                    log(ROOT,'edit_export_failed',job=q['id'],step=step,error=message,traceback=traceback.format_exc())
+                    edit=edit_project.load(project);edit.update(trang_thai='cho',loi=message[-600:]);edit_project.save(project,edit)
+                    for done in ('render','verify'):current['steps'].pop(done,None)
+                    current.update(status='pending',error=message)
+                    status(status='waiting_edit',edit_job=q['id'],current_job=None,step=None,message='Xuất chưa được, mở lại màn chỉnh: '+message[-200:])
+                    return
                 tail=(job_cache/'execution.log').read_text(encoding='utf-8',errors='replace')[-6000:] if (job_cache/'execution.log').exists() else ''
                 offline=step=='tts' and bool(re.search(r'Không kết nối|ConnectionError|ReadTimeout|ConnectTimeout|WinError 10061|Connection refused|(?:408|429|500|502|503|504) (?:Server|Client) Error',tail,re.I))
                 if offline:
@@ -435,6 +475,7 @@ def execute(root=None):
                 if offline:break
                 if isinstance(exc,MemoryError) or re.search(r'MemoryError|mkl_malloc|Unable to allocate|could not create decoder object',tail,re.I):break
         state.pop('cleanup_warning',None)
+        if state.get('edit_warning'):state['cleanup_warning']=state.pop('edit_warning')
         try:
             deleted=cleanup_sources(state)
         except Exception as exc:deleted=[];state['cleanup_warning']=str(exc)

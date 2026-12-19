@@ -1,2 +1,2 @@
-VERSION="2026.12.12.1"
+VERSION="2026.12.19.1"
 REPOSITORY="quochungwork1-sys/manhua-factory"

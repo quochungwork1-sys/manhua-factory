@@ -23,7 +23,7 @@ def visual_state(state, queue, active=False, paused=False):
     if active:return 'paused' if paused else 'running'
     if status=='needs_attention' and tts_offline(state):return 'tts_offline'
     if status in {'needs_attention','needs_choice'}:return 'error'
-    if status=='paused':return 'paused'
+    if status in {'paused','waiting_edit'}:return 'paused'
     if status=='completed' or (status=='waiting_plan' and queue_exported(state,queue)):return 'idle'
     return 'idle'
 
@@ -35,6 +35,7 @@ def status_line(state, queue, paused=False):
     status=state.get('status','idle')
     if paused or status=='paused':action='TẠM DỪNG'
     elif status=='completed':action='ĐÃ XONG MẺ'
+    elif status=='waiting_edit':action='CHỜ CHỈNH'
     elif status=='needs_attention':action='CHƯA BẬT TTS' if tts_offline(state) else 'CẦN KIỂM TRA'
     elif status=='needs_choice':action='CHỜ CHỌN FILE TRÙNG'
     elif status=='waiting_plan':action='ĐÃ XUẤT XONG' if queue_exported(state,queue) else 'CHỜ KẾ HOẠCH'

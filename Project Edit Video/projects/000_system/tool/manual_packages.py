@@ -444,6 +444,9 @@ def import_one(root,data):
             s['recipe']={'sources':[os.path.relpath(image_map[sid],video) for sid in s['recipe']['source_ids']],'crop':s['recipe']['crop']}
             for boundary in ['from','to']:s[boundary+'_phrase']=cue_anchor(s[boundary+'_phrase'],s.get(boundary+'_cue'),j['narration'])
         write(video/'job.json',j);write(video/'thumbnail.json',thumb);plans.append(video/'job.json')
+        if m.get('edit'):
+            from edit_zip import import_seed
+            with checked_zip(data['path'],True) as z:import_seed(z,m,raw['id'],video,lambda sid:os.path.relpath(image_map[sid],video))
     for cid,actual in chapter_map.items():
         cp=project/'chapters'/actual['id']/'chapter.json';chapter=read(cp);s=data['summary'][cid]
         chapter.update({k:s.get(k,[]) for k in ['highlights','characters','causal_links','uncertainties']});chapter['summary']=s['summary'];write(cp,chapter);inv.summarize(cp)

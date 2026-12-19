@@ -32,6 +32,11 @@ def canvas_size(fw,fh,iw,ih):
     return uw*units,uh*units
 
 
+def zoom_limit(fw,fh,iw,ih):
+    """FFmpeg's zoompan stops at 10x of the canvas; stay inside it."""
+    return max(1,min(3,9.99*iw/canvas_size(fw,fh,iw,ih)[0]))
+
+
 def ease(u,name):
     if name=='speed_ramp':return u-math.sin(2*math.pi*u)/(2*math.pi)
     if name=='smooth':return u*u*(3-2*u)
