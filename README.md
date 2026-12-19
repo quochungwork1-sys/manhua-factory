@@ -1,6 +1,6 @@
 # Manhua Factory
 
-Ứng dụng Windows sản xuất video truyện tranh. Tải bộ cài mới nhất tại [Releases](https://github.com/quochungwork1-sys/manhua-factory/releases/latest). TTS cài riêng.
+Ứng dụng Windows sản xuất video truyện tranh. Máy mới: tải bộ cài Setup của [bản v2026.12.12.1](https://github.com/quochungwork1-sys/manhua-factory/releases/tag/v2026.12.12.1), mở tool rồi cập nhật. Bản mới nhất ở [Releases](https://github.com/quochungwork1-sys/manhua-factory/releases/latest). TTS cài riêng.
 
 Máy đã cài: ⚙ → Kiểm tra cập nhật. Cập nhật tool tự cập nhật quy trình; nút CẬP NHẬT QUY TRÌNH chỉ cập nhật skill, prompt và guide, sao lưu toàn bộ nội dung hiện có trong 000_SKILLSETS/BACKUPS.
 
