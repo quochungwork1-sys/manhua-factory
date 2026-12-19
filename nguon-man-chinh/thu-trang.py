@@ -9,6 +9,11 @@ from playwright.sync_api import sync_playwright
 sys.stdout.reconfigure(encoding='utf-8')
 F=Path(tempfile.mkdtemp(prefix='mf-trang-'));ANH=Path(sys.argv[1]) if len(sys.argv)>1 else F;kq=[]
 def ok(ten,dung):kq.append(bool(dung));print('OK ' if dung else 'SAI',ten,flush=True)
+def khac(a,b,o=''):
+    if isinstance(a,dict) and isinstance(b,dict):return [x for k in sorted(set(a)|set(b)) for x in khac(a.get(k),b.get(k),f'{o}.{k}')]
+    if isinstance(a,list) and isinstance(b,list) and len(a)==len(b):return [x for i,(p,q) in enumerate(zip(a,b)) for x in khac(p,q,f'{o}[{i}]')]
+    if type(a) in (int,float) and type(b) in (int,float):return [] if abs(a-b)<1e-6 else [(o,a,b)]
+    return [] if a==b else [(o,a,b)]
 root,_=ws.build(F/'a');ws.setting(root,edit_before_export=True)
 job=ws.run(root)['edit_job'];c=Client(root)
 try:
@@ -44,7 +49,7 @@ try:
     g.click('#rChu .t:nth-child(1)');v=g.locator('#vien').bounding_box();keo(v['x']+v['width']/2,v['y']+v['height']/2,v['x']+v['width']/2,v['y']-80);ok('kéo chữ',S(g)['chu']['y']<.7)
     g.fill('#loi','Anh hùng khép cánh cửa lại.');g.click('#dat');ok('chưa đọc lại thì chặn xuất',g.is_visible('#toi'));g.click('#toi');k=S(g);g.click('#doc2');g.wait_for_function("S.cau[0].doc.startsWith('Anh hùng khép')",timeout=60000);z=S(g);d=z['cau'][0]['d']-k['cau'][0]['d'];ok('đọc lại, dồn phần sau',abs((z['cau'][1]['s']-k['cau'][1]['s'])-d)<.04 and z['cau'][0]['wav'].startswith('edit/audio/'))
     g.wait_for_function('phat');g.evaluate('dung()');x,y,r=giua('#khungXem');g.evaluate('chonCanh(1)');keo(r['x']+r['width']*.75,r['y']+r['height']*.05,r['x']+r['width']*.5,r['y']+r['height']*.15);ok('kéo logo',S(g)['logo']['x']==.5)
-    luu(g);ok('máy giữ đúng bản trên màn',saved()==S(g));g.reload();g.wait_for_selector('body[data-san]');ok('mở lại còn nguyên, còn lùi được',S(g)==saved() and g.is_enabled('#lui'));g.screenshot(path=ANH/'cuoi.png')
+    luu(g);u=khac(saved(),S(g));ok('máy giữ đúng bản trên màn',not u);u and print(u);saved()!=S(g) and print('chỉ lệch làm tròn');g.reload();g.wait_for_selector('body[data-san]');ok('mở lại còn nguyên, còn lùi được',S(g)==saved() and g.is_enabled('#lui'));g.screenshot(path=ANH/'cuoi.png')
     h=moi();h.evaluate("sua(()=>S.logo.on=false)");luu(h);g.evaluate("sua(()=>S.logo.x=.2)");g.wait_for_selector('#tl1');ok('cửa sổ cũ bị khóa, không ghi đè',saved()['logo']['on'] is False)
     loi=[x for x in loi if '409' not in x];ok('không lỗi trang',not loi);print(loi);b.close()
 finally:

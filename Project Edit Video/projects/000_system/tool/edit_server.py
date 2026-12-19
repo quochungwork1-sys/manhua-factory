@@ -69,7 +69,7 @@ class Editor:
         cap=timeline['caption'];logo=self.logo(project,timeline)
         from caption_theme import normalize
         return {'id':job_id,'ten':self.name(job_id),'S':edit['S'],'goc':edit['goc'],'nguon':edit['nguon'],'rev':edit['rev'],'lui':read(ep.folder(project)/'lui.json',[]),'loi':edit.get('loi'),
-                'duyet':edit['trang_thai']=='duyet','W':timeline['width'],'H':timeline['height'],'chu':{**normalize({**cap,'custom_theme':False}),**{k:edit['chu_goc'][k] for k in ('black_outline','outer_outline')},'goc':edit['chu_goc']['size']},'logo':logo and {'w':logo.width,'h':logo.height}}
+                'duyet':edit['trang_thai']=='duyet','fps':edit['fps'],'W':timeline['width'],'H':timeline['height'],'chu':{**normalize({**cap,'custom_theme':False}),**{k:edit['chu_goc'][k] for k in ('black_outline','outer_outline')},'goc':edit['chu_goc']['size']},'logo':logo and {'w':logo.width,'h':logo.height}}
 
     def logo(self,project,timeline):
         if not timeline.get('logo'):return None
