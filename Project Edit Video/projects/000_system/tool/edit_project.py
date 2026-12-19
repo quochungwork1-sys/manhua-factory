@@ -243,12 +243,6 @@ def apply(root,project,edit,timeline):
     return result
 
 
-def narration_text(project):
-    """Spoken lines in playing order for the .txt beside the MP4, or None when not edited."""
-    edit=load(project)
-    return [c['doc'] for c in sorted(edit['S']['cau'],key=lambda c:c['s'])] if edit else None
-
-
 # ---------- re-create an earlier edit (edited ZIP, or a finished video run again) ----------
 def seed(project):return read(seed_file(project),None)
 

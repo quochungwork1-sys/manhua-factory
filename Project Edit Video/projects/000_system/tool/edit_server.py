@@ -1,5 +1,5 @@
 """Local pages for the pre-export editor. Listens on this computer only; no model calls."""
-import argparse,copy,hashlib,hmac,json,os,secrets,shutil,subprocess,sys,threading,time,wave
+import argparse,hashlib,hmac,json,os,secrets,shutil,subprocess,sys,threading,time,wave
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs,urlsplit
