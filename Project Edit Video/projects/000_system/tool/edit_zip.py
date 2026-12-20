@@ -189,6 +189,25 @@ def edit_name(original):
     return task_base(original)+'_edit_tac-vu.zip'
 
 
+def earlier_edits(old,origin):
+    """Edits in an existing edited ZIP made from the same original: video id -> member."""
+    try:
+        made=json.loads(old['manifest.json'].decode('utf-8-sig')).get('edit') or {}
+    except (KeyError,ValueError,AttributeError):return {}
+    if made.get('sha256')!=origin['sha256']:return {}
+    return {k:v for k,v in (made.get('videos') or {}).items() if v in old}
+
+
+def carry_over(files,old,video,member):
+    """Keep an earlier edit of a video not edited again yet, instead of dropping it."""
+    own=lambda n:n==f'videos/{video["id"]}/edit.json' or n.startswith(f'videos/{video["id"]}/edit/')
+    if video['job'] not in old or video['thumbnail'] not in old:return False
+    for name in [n for n in files if own(n)]:files.pop(name)
+    files.update({n:b for n,b in old.items() if own(n)})
+    files[video['job']],files[video['thumbnail']]=old[video['job']],old[video['thumbnail']]
+    return True
+
+
 def publish(root,job_id):
     """Rebuild the one edited ZIP from every finished edit of this package."""
     root=Path(root).resolve();pid,rec=record_of(root,job_id);source=root/rec['path'];files=read_zip(source)
@@ -200,6 +219,8 @@ def publish(root,job_id):
     if target.is_file():
         try:old=read_zip(target)
         except (OSError,ValueError,zipfile.BadZipFile):old={}
+    # The original ZIP run again: videos not edited again keep the edit already in the ZIP.
+    kept=earlier_edits(old,origin) if old and not prior else {}
     queue={q['id']:q for q in read(root/'input/000_system/execution.json',{'jobs':[]})['jobs']}
     history=read(root/'input/000_system/history.json',{'books':{}});folder=root/history['books'][rec['book_id']]['input_folder']
     videos={};work=root/'tool/cache/edit-zip';work.mkdir(parents=True,exist_ok=True);check=work/(job_id+'_tac-vu.zip')
@@ -207,7 +228,9 @@ def publish(root,job_id):
     try:
         for v,jid in zip(manifest['videos'],rec['jobs']):
             project=(root/queue[jid]['path']).parent;seed=ep.seed(project)
-            if not seed:continue
+            if not seed:
+                if v['id'] in kept and carry_over(files,old,v,kept[v['id']]):videos[v['id']]=kept[v['id']]
+                continue
             for name in [n for n in files if n==f'videos/{v["id"]}/edit.json' or n.startswith(f'videos/{v["id"]}/edit/')]:files.pop(name)
             raw=json.loads(files[v['job']].decode('utf-8-sig'));thumb=json.loads(files[v['thumbnail']].decode('utf-8-sig'));execute=read(root/queue[jid]['path'])
             names=source_map(raw,execute);main,extra=members(project,v['id'],names)
@@ -256,3 +279,13 @@ def complete_video(root,q,current,project,job):
     if edit:ep.store_seed(project,edit,bool((ep.seed(project) or {}).get('tu_goi')))
     target,original=publish(root,q['id']);settle(root,q['id'],target,original)
     return target,ep.clean_finished(root,q,current,project,job)
+
+
+def unsaved(root,queued,jobs,completed):
+    """Videos already exported whose edit never reached the ZIP (worker stopped or saving failed)."""
+    root=Path(root).resolve()
+    for q in queued:
+        current=jobs.get(q['id'],{})
+        if not completed(current,q):continue
+        path=inside(root/q['path'],root/'projects')
+        if ep.edit_file(path.parent).is_file():yield q,current,path

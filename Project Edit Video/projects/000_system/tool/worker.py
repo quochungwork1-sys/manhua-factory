@@ -200,6 +200,26 @@ def cleanup_sources(state):
         return archived
 
 
+def save_unsaved_edits(state,file,settings):
+    """Stopped between "exported" and "edit saved": finish that first. Runs before the queue is
+    replaced by a new batch, because the stopped video may belong to an earlier batch."""
+    from edit_zip import unsaved,complete_video
+    from task_protocol import log
+    queue=read(ROOT/'input/000_system/execution.json',{'jobs':[]})['jobs']
+    history=read(ROOT/'input/000_system/history.json',{'books':{}})
+    known=[q for q in queue if history.get('books',{}).get(q['book_id'],{}).get('videos',{}).get(q['id'],{}).get('status') not in {'superseded','deleted'}]
+    found=list(unsaved(ROOT,known,state.get('jobs',{}),batches.completed))
+    if not found:return
+    import edit_project;edit_project.geometry(settings)
+    for q,row,path in found:
+        try:
+            saved,removed=complete_video(ROOT,q,row,path.parent,read(path))
+            row.pop('cache_cleanup_error',None);write(file,state)
+            log(ROOT,'edit_saved',job=q['id'],path=str(saved),cleaned=removed,retried=True)
+        except Exception as exc:
+            row['cache_cleanup_error']=str(exc);state['edit_warning']='Video đã xuất nhưng chưa ghi được bản chỉnh vào ZIP; giữ file tạm: '+str(exc);write(file,state)
+            log(ROOT,'edit_save_failed',job=q['id'],error=str(exc),traceback=traceback.format_exc())
+
 def execute(root=None):
     global ROOT
     if root:ROOT=Path(root).resolve()
@@ -210,7 +230,7 @@ def execute(root=None):
     file=cache/'run_state.json';state=read(file,{'version':1,'jobs':{}})
     # The GUI may have created only session/status fields on a fresh install.
     state.setdefault('jobs',{})
-    state.pop('error',None);state.pop('cleanup_warning',None);state.pop('edit_job',None)
+    state.pop('error',None);state.pop('cleanup_warning',None);state.pop('edit_job',None);state.pop('edit_warning',None)
     def status(**values):
         before=tuple(state.get(k) for k in ['status','current_job','step','message'])
         state.update(values,worker_pid=os.getpid(),updated_at=stamp());write(file,state)
@@ -228,6 +248,7 @@ def execute(root=None):
         if settings.get('workflow')=='task-v2':
             from task_protocol import finish
             with locked(cache/'batch.lock'):finish(ROOT,state)
+            if settings.get('edit_before_export'):save_unsaved_edits(state,file,settings)
         from task_batch import discover,refresh_queue
         policy=read_policy(ROOT)
         frozen=policy.get('mode')=='frozen'

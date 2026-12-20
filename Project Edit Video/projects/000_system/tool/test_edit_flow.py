@@ -116,9 +116,20 @@ class Flow(unittest.TestCase):
         with zipfile.ZipFile(edited) as z:self.assertEqual(json.loads(z.read('videos/video-001/edit.json'))['S']['chu']['y'],.5)
 
     def test_box_off_uses_only_the_ordinary_renderer(self):
-        root,task=ws.build(self.folder/'c',videos=1);(root/'projects/000_system/tool/edit_project.py').write_text("raise SystemExit('không được gọi')");(self.folder/'c/manhua-video-edit/scripts/edit_export.py').unlink()
+        root,task=ws.build(self.folder/'c',videos=1);(root/'projects/000_system/tool/edit_project.py').write_text("raise SystemExit('không được gọi')",encoding='utf-8');(self.folder/'c/manhua-video-edit/scripts/edit_export.py').unlink()
         state=ws.run(root);self.assertEqual(state['status'],'completed',state['message']);self.assertEqual([p.name for p in (root/'output').rglob('*.zip')],[task.name])
         timeline=json.loads(next((root/'projects').rglob('timeline.json')).read_text(encoding='utf-8'));self.assertNotIn('edit',timeline)
+
+    def test_edit_not_saved_is_saved_on_next_run(self):
+        root,task=ws.build(self.folder/'e',videos=1);ws.setting(root,edit_before_export=True);original=digest(task)
+        job=ws.run(root)['edit_job'];project=self.project(root,job);path=project/'edit/edit.json'
+        edit=json.loads(path.read_text(encoding='utf-8'));edit['trang_thai']='duyet';path.write_text(json.dumps(edit,ensure_ascii=False),encoding='utf-8')
+        edited=root/'output/Truyện Thử/thu_c1_edit_tac-vu.zip';edited.mkdir(parents=True)  # ZIP edit cannot be written this time.
+        state=ws.run(root);self.assertEqual(state['jobs'][job]['status'],'completed');self.assertIn('bản chỉnh',state.get('cleanup_warning',''))
+        self.assertTrue(path.is_file(),'chưa ghi được ZIP thì giữ bản chỉnh');edited.rmdir()
+        state=ws.run(root);self.assertTrue(edited.is_file(),state);self.assertFalse((project/'edit').exists());self.assertNotIn('cache_cleanup_error',state['jobs'][job])
+        self.assertEqual(sorted(p.name for p in root.rglob('*.zip') if 'chap' not in p.name),['thu_c1_edit_tac-vu.zip','thu_c1_tac-vu.zip'])
+        self.assertEqual(digest(root/'output/Truyện Thử/thu_c1_tac-vu.zip'),original)
 
     def test_export_error_returns_to_the_editor(self):
         root,_=ws.build(self.folder/'d');ws.setting(root,edit_before_export=True);state=ws.run(root);job=state['edit_job'];exporter=self.folder/'d/manhua-video-edit/scripts/edit_export.py'
